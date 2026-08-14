@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robert Williams &mdash; VFX Artist</title>
+<meta name="description" content="Robert Williams - Lead Visdev Artist, Framestore Los Angeles. I make AI agents do real VFX work: Nuke, Houdini, Unreal, and ComfyUI, wired into production.">
+<style>
+  :root {
+    --ground: #0B0C0E;
+    --panel: #121417;
+    --line: #23262B;
+    --ink: #E9EAEC;
+    --ink-2: #B3B8BF;
+    --muted: #82878F;
+    --accent: #D9A441;
+    --accent-dim: #8A6B2F;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: var(--ground); }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  .mono {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* Hero */
+  header {
+    min-height: 82vh;
+    display: flex;
+    align-items: center;
+    background:
+      radial-gradient(1100px 520px at 70% -10%, rgba(217, 164, 65, 0.07), transparent 60%),
+      radial-gradient(900px 500px at 10% 110%, rgba(70, 90, 120, 0.10), transparent 55%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-inner { padding-top: 96px; padding-bottom: 72px; }
+  h1 {
+    font-size: clamp(40px, 7vw, 76px);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    margin: 18px 0 26px;
+  }
+  .lede {
+    font-size: clamp(19px, 2.6vw, 25px);
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 34ch;
+    font-weight: 550;
+  }
+  .lede em { font-style: normal; color: var(--accent); }
+  .role-line { margin-top: 26px; color: var(--muted); font-size: 15.5px; }
+  .role-line b { color: var(--ink-2); font-weight: 600; }
+
+  /* Sections */
+  section { padding: 76px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-size: 24px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 10px 0 22px;
+  }
+  p { color: var(--ink-2); max-width: 64ch; }
+  p + p { margin-top: 14px; }
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent-dim); transition: border-color 140ms ease, color 140ms ease; }
+  a:hover, a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Toolkit card */
+  .toolkit-card {
+    margin-top: 26px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 26px 28px;
+    transition: border-color 160ms ease;
+  }
+  .toolkit-card:hover { border-color: var(--accent-dim); }
+  .toolkit-card h3 { font-size: 19px; font-weight: 650; margin-bottom: 8px; }
+  .toolkit-card p { font-size: 15.5px; }
+  .toolkit-meta { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); font-size: 13.5px; }
+
+  /* Credits */
+  .credits { margin-top: 8px; }
+  .credit {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px 24px;
+    align-items: baseline;
+    padding: 15px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .credit:last-child { border-bottom: none; }
+  .credit .title { font-weight: 600; font-size: 17px; }
+  .credit .meta { color: var(--muted); font-size: 14.5px; text-align: right; white-space: nowrap; }
+  .credits-foot { margin-top: 18px; font-size: 14.5px; color: var(--muted); }
+
+  /*
+    Frames grid - reserved for aired-work stills. Uncomment and populate
+    when frames are selected. Keep images 16:9, ~1600px wide, .jpg.
+
+  .frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 26px; }
+  .frames figure { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .frames img { display: block; width: 100%; height: auto; }
+  .frames figcaption { padding: 10px 14px; font-size: 13.5px; color: var(--muted); }
+  */
+
+  /* Contact */
+  .links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+  .links a {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-size: 15px;
+    color: var(--ink-2);
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+  .links a:hover, .links a:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+  footer { padding: 34px 0 44px; color: var(--muted); font-size: 13.5px; }
+
+  @media (max-width: 620px) {
+    header { min-height: 70vh; }
+    section { padding: 56px 0; }
+    .credit { grid-template-columns: 1fr; gap: 2px; }
+    .credit .meta { text-align: left; white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero-inner">
+    <div class="mono">Robert Williams &middot; Los Angeles</div>
+    <h1>VFX artist.<br>Agentic pipelines.</h1>
+    <p class="lede">I make AI agents do real VFX work &mdash; <em>Nuke, Houdini, Unreal, and ComfyUI</em>, wired into production.</p>
+    <p class="role-line"><b>Lead Visdev Artist at Framestore.</b> Fourteen years in visual effects.</p>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="mono">About</div>
+    <h2>Compositing first. Then everything else.</h2>
+    <p>I came up as a Nuke compositor &mdash; features, episodic, and commercials &mdash; and moved through real-time and generative pipelines into visdev: the department where new ways of making pictures get proven on real jobs.</p>
+    <p>Today I build tools and autonomous workflows for agents, across DCCs and departments, that expand what a single artist can deliver. Shots go from previs to comp-ready elements with an agent coordinating every application in the chain &mdash; on real commercial work, not demos.</p>
+  </div>
+</section>
+
+<section id="toolkit">
+  <div class="wrap">
+    <div class="mono">Open source</div>
+    <h2>vfx-agent-toolkit</h2>
+    <p>The tooling behind that workflow, open-sourced: Claude Code plugins and MCP connectors for VFX production.</p>
+    <div class="toolkit-card">
+      <h3><a href="https://github.com/sideshowroberto/vfx-agent-toolkit">github.com/sideshowroberto/vfx-agent-toolkit</a></h3>
+      <p>Skills teach the agent the craft; connectors give it hands in the running applications. Ten plugins covering Nuke, Houdini, Unreal, Blender, ComfyUI, Maya, and generative services, with one-clone connector installs.</p>
+      <div class="toolkit-meta"><span>MIT licensed</span><span>70+ skills</span><span>7 app connectors</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="mono">Selected credits</div>
+    <h2>Screen work</h2>
+    <div class="credits">
+      <div class="credit"><span class="title">Spider-Man: No Way Home</span><span class="meta">Visualization Artist &middot; Digital Domain &middot; 2021</span></div>
+      <div class="credit"><span class="title">Black Panther: Wakanda Forever</span><span class="meta">Postvis Artist &middot; Digital Domain &middot; 2022</span></div>
+      <div class="credit"><span class="title">One Piece</span><span class="meta">Compositor &middot; Framestore &middot; 2023</span></div>
+      <div class="credit"><span class="title">Black Panther</span><span class="meta">Visual Effects Artist &middot; 2018</span></div>
+      <div class="credit"><span class="title">Boss Level</span><span class="meta">Digital Compositor &middot; 2020</span></div>
+      <div class="credit"><span class="title">The Flash / Supergirl / SEAL Team</span><span class="meta">Digital Compositor &middot; 2014&ndash;2019</span></div>
+    </div>
+    <p class="credits-foot">Thirty-four visual effects credits &mdash; <a href="https://www.imdb.com/name/nm3958832/">full list on IMDB</a>. Current commercial and brand work at Framestore visdev.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="mono">Contact</div>
+    <h2>Get in touch</h2>
+    <p>Tool questions and bug reports belong on the toolkit repo. For everything else, LinkedIn is the front door.</p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/robert-williams-0571b851/">LinkedIn</a>
+      <a href="https://github.com/sideshowroberto">GitHub</a>
+      <a href="https://www.imdb.com/name/nm3958832/">IMDB</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Robert Williams &mdash; Los Angeles &middot; robertwilliams.tv</div>
+</footer>
+
+</body>
+</html>
